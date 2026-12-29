@@ -1,0 +1,1133 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRUH · DARK DOUBLE MINDED · ANNOYING EDITION</title><style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0b0e;
+  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+  color: #e0d9d0;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-image: radial-gradient(circle at 20% 30%, #1a0e1a 0%, #050505 90%);
+  background-attachment: fixed;
+}
+
+.grimoire {
+  max-width: 950px;
+  width: 100%;
+  background: rgba(10, 8, 12, 0.85);
+  backdrop-filter: blur(4px);
+  border: 1px solid #3f2e3f;
+  border-radius: 32px;
+  padding: 2.5rem 2rem;
+  box-shadow:
+    0 25px 40px -10px rgba(0,0,0,.9),
+    inset 0 0 30px rgba(180,70,180,.2),
+    0 0 0 1px #2a1f2a;
+}
+
+h1, h2, h3 {
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #d7c8d7;
+  text-shadow: 0 0 8px #9b4d9b, 0 0 18px #4a1a4a;
+  margin-bottom: .75rem;
+}
+
+h1 {
+  font-size: 2.8rem;
+  line-height: 1.1;
+  border-left: 6px solid #9b4d9b;
+  padding-left: 1.5rem;
+  margin-bottom: 2rem;
+  font-weight: 300;
+  letter-spacing: .2em;
+  color: #f0e6f0;
+  text-shadow: 0 0 12px #b34db3, 0 0 30px #3a1a3a;
+  word-break: break-word;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #c2adc2;
+  border-bottom: 1px dashed #4d2e4d;
+  padding-bottom: .5rem;
+}
+
+.page-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 2rem;
+  font-size: .9rem;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: #7a5e7a;
+  border-bottom: 1px solid #2e1e2e;
+  padding-bottom: .8rem;
+}
+
+.page-indicator span {
+  color: #cb9ecb;
+  font-weight: 500;
+  text-shadow: 0 0 6px #8b3a8b;
+}
+
+.question-block {
+  background: #121016;
+  border-left: 5px solid #6d2e6d;
+  border-radius: 16px;
+  padding: 1.8rem 1.8rem 1.8rem 2rem;
+  margin-bottom: 2.2rem;
+  box-shadow: inset 0 0 18px #1e0e1e, 0 8px 12px -6px #000;
+}
+
+.question-text {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: #e3d3e3;
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+}
+
+.question-number {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #a866a8;
+  min-width: 2.5rem;
+  text-shadow: 0 0 10px #8f3a8f;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #1b1721;
+  padding: .9rem 1.2rem;
+  border-radius: 40px;
+  border: 1px solid #3b2b3b;
+  cursor: pointer;
+  transition: all .15s ease;
+  color: #cfc1cf;
+  font-size: 1.1rem;
+  box-shadow: 0 3px 6px rgba(0,0,0,.6);
+}
+
+.option:hover {
+  background: #2a1e2e;
+  border-color: #9b5e9b;
+  box-shadow: 0 0 15px #9b3a9b50;
+  transform: translateX(4px);
+}
+
+.option.selected {
+  background: #3d2640;
+  border: 1px solid #d18fd1;
+  box-shadow: 0 0 22px #b34db3, inset 0 0 8px #dd8add;
+  color: #f5e9f5;
+}
+
+.option-marker {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid #6d4d6d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .9rem;
+  font-weight: bold;
+  color: #bc9bbc;
+}
+
+.option.selected .option-marker {
+  background: #b45ab4;
+  border-color: #f0d0f0;
+  color: #0d0d0d;
+  box-shadow: 0 0 12px #ea9aea;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: transparent;
+  border: 1.5px solid #5e3e5e;
+  color: #d7c1d7;
+  padding: .9rem 2rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all .2s;
+  font-weight: 400;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 5px 12px #00000050;
+}
+
+.btn:hover {
+  background: #3f2a3f;
+  border-color: #b77ab7;
+  color: #f0e2f0;
+  box-shadow: 0 0 18px #b34db3;
+}
+
+.btn-primary {
+  background: #4a2e4a;
+  border-color: #ad6aad;
+  color: #f5e6f5;
+  font-weight: 500;
+  box-shadow: 0 0 22px #6d2e6d;
+}
+
+.btn-primary:hover {
+  background: #6a3e6a;
+  border-color: #e2a2e2;
+}
+
+.page {
+  display: none;
+  animation: fadeIn .4s ease-in-out;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: .2;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-box {
+  background: #150e15;
+  border-radius: 24px;
+  padding: 2.5rem;
+  text-align: center;
+  border: 1px solid #6d3e6d;
+  box-shadow: inset 0 0 35px #1f0b1f, 0 15px 25px -10px black;
+}
+
+.score-number {
+  font-size: 4.5rem;
+  font-weight: 800;
+  color: #c97ac9;
+  text-shadow: 0 0 20px #b34db3, 0 0 60px #4d1a4d;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 1.3rem;
+  letter-spacing: .3em;
+  color: #aa8baa;
+  margin-top: .5rem;
+}
+
+.verdict {
+  font-size: 1.6rem;
+  margin: 1.8rem 0 1rem;
+  text-transform: uppercase;
+  font-weight: 300;
+  color: #dba8db;
+  text-shadow: 0 0 10px #9b4d9b;
+  border-top: 1px solid #3a2a3a;
+  padding-top: 1.8rem;
+}
+
+.footer-note {
+  text-align: center;
+  margin-top: 2rem;
+  color: #534053;
+  font-size: .85rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  border-top: 1px solid #2a1e2a;
+  padding-top: 1.5rem;
+}
+
+.dark-humour {
+  background: #1e0f1e;
+  border-radius: 10px;
+  padding: .4rem .8rem;
+  font-size: .9rem;
+  color: #b87bb8;
+  margin-top: .5rem;
+  display: inline-block;
+  border: 1px dashed #6d3e6d;
+}
+
+.validation-message {
+  display: none;
+  color: #e6a0e6;
+  background: #251325;
+  border: 1px solid #754075;
+  padding: .8rem 1rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.validation-message.show {
+  display: block;
+  animation: fadeIn .2s ease;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: .8rem;
+  }
+
+  .grimoire {
+    padding: 1.5rem;
+    border-radius: 22px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    padding-left: 1rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  .question-text {
+    font-size: 1.1rem;
+  }
+
+  .question-block {
+    padding: 1.2rem;
+  }
+
+  .option {
+    font-size: .95rem;
+    padding: .8rem 1rem;
+  }
+
+  .btn {
+    padding: .7rem 1.2rem;
+    font-size: .85rem;
+  }
+
+  .result-box {
+    padding: 1.5rem;
+  }
+
+  .score-number {
+    font-size: 3.5rem;
+  }
+
+  .page-indicator {
+    font-size: .75rem;
+    letter-spacing: .1em;
+  }
+}
+</style></head><body><div class="grimoire" id="grimoire">  <div class="page-indicator">
+    <span>DARK DOUBLE MINDED · ANNOYING EDITION</span>
+    <span id="pageDisplay">PAGE 1 / 7</span>
+  </div>  <!-- PAGE 1: COVER -->  <div class="page active" id="page1"><h1>BRUH<br>DARK DOUBLE MINDED</h1>
+
+<p style="color:#bda7bd;margin-bottom:2rem;font-size:1.2rem;border-left:3px solid #6b3e6b;padding-left:1.5rem;">
+  <span style="color:#b77eb7;">
+    ⛧ 20 questions · 4 options each · twisted logic & annoying dark humour ⛧
+  </span>
+</p>
+
+<div style="background:#1b121b;border-radius:20px;padding:1.5rem;margin-bottom:2rem;border:1px solid #473247;">
+
+  <p style="color:#cbb2cb;margin-bottom:.8rem;">
+    This quiz is <strong style="color:#eab6ea;">double-minded</strong>.
+    Every answer splits your soul.
+  </p>
+
+  <p style="color:#a98ea9;font-size:.95rem;">
+    Pick the option that feels
+    <em style="color:#d49ed4;">most like you</em> —
+    or the one that <em style="color:#d49ed4;">haunts you</em>.
+  </p>
+
+  <p class="dark-humour" style="margin-top:1rem;">
+    ⚠️ Warning: Some questions are intentionally annoying. Like a mosquito you can't slap.
+  </p>
+
+</div>
+
+<div class="nav-buttons" style="justify-content:center;">
+  <button class="btn btn-primary" id="startBtn">
+    ENTER THE ABYSS
+  </button>
+</div>
+
+<div class="footer-note">⸸ PAGE 1 ⸸</div>
+
+  </div>  <!-- PAGE 2 -->  <div class="page" id="page2"><h2>FRAGMENT I · THE SHADOW SELF</h2>
+
+<div id="questionsPage2"></div>
+<div class="validation-message" id="validation2"></div>
+
+<div class="nav-buttons">
+  <button class="btn" id="backToCover">← COVER</button>
+  <button class="btn btn-primary" id="nextToPage3">CONTINUE →</button>
+</div>
+
+<div class="footer-note">⸸ PAGE 2 ⸸</div>
+
+  </div>  <!-- PAGE 3 -->  <div class="page" id="page3"><h2>FRAGMENT II · MIRROR DOUBT</h2>
+
+<div id="questionsPage3"></div>
+<div class="validation-message" id="validation3"></div>
+
+<div class="nav-buttons">
+  <button class="btn" id="backToPage2">← PREV</button>
+  <button class="btn btn-primary" id="nextToPage4">CONTINUE →</button>
+</div>
+
+<div class="footer-note">⸸ PAGE 3 ⸸</div>
+
+  </div>  <!-- PAGE 4 -->  <div class="page" id="page4"><h2>FRAGMENT III · DOUBLE BIND</h2>
+
+<div id="questionsPage4"></div>
+<div class="validation-message" id="validation4"></div>
+
+<div class="nav-buttons">
+  <button class="btn" id="backToPage3">← PREV</button>
+  <button class="btn btn-primary" id="nextToPage5">CONTINUE →</button>
+</div>
+
+<div class="footer-note">⸸ PAGE 4 ⸸</div>
+
+  </div>  <!-- PAGE 5 -->  <div class="page" id="page5"><h2>FRAGMENT IV · THE FINAL SPLIT</h2>
+
+<div id="questionsPage5"></div>
+<div class="validation-message" id="validation5"></div>
+
+<div class="nav-buttons">
+  <button class="btn" id="backToPage4">← PREV</button>
+  <button class="btn btn-primary" id="nextToResult">
+    REVEAL VERDICT →
+  </button>
+</div>
+
+<div class="footer-note">⸸ PAGE 5 ⸸</div>
+
+  </div>  <!-- PAGE 6: RESULT -->  <div class="page" id="page6"><div class="result-box" id="resultBox">
+
+  <h2 style="border-bottom:none;font-size:1.8rem;">
+    YOUR DOUBLE-MINDED VERDICT
+  </h2>
+
+  <div class="score-number" id="scoreDisplay">0</div>
+
+  <div class="score-label">/ 20</div>
+
+  <div class="verdict" id="verdictText">
+    THE SHADOW WALKS
+  </div>
+
+  <p id="verdictDescription"
+     style="color:#bda3bd;font-size:1.05rem;margin:1.5rem 0;">
+  </p>
+
+  <div class="nav-buttons" style="justify-content:center;">
+
+    <button class="btn btn-primary" id="restartBtn">
+      ⟲ REPLAY THE ABYSS
+    </button>
+
+  </div>
+
+</div>
+
+<div class="footer-note">⸸ PAGE 6 ⸸</div>
+
+  </div>  <!-- PAGE 7: EPILOGUE -->  <div class="page" id="page7"><h2>EPILOGUE · DOUBLE MINDED</h2>
+
+<div style="background:#151015;border-radius:20px;padding:2rem;margin-bottom:2rem;border:1px solid #4d344d;">
+
+  <p style="color:#cfb6cf;margin-bottom:1.5rem;font-size:1.1rem;">
+    You have walked through the 20 splits. The mirror still shows two faces.
+  </p>
+
+  <p style="color:#a88ba8;">
+    This quiz is a
+    <strong style="color:#e5b5e5;">bruh moment</strong> —
+    dark, aesthetic, and intentionally double-minded.
+  </p>
+
+  <p style="color:#8d6e8d;margin-top:1.5rem;font-style:italic;">
+    "The self is a house with two doors, and you stand in the threshold."
+  </p>
+
+  <p class="dark-humour" style="margin-top:1.5rem;">
+    P.S. The annoying questions were a test. You passed. Or failed. Both.
+  </p>
+
+</div>
+
+<div class="nav-buttons" style="justify-content:center;">
+
+  <button class="btn" id="goToResultFromEpilogue">
+    ← BACK TO VERDICT
+  </button>
+
+  <button class="btn" id="goToCoverFromEpilogue">
+    COVER
+  </button>
+
+</div>
+
+<div class="footer-note">⸸ PAGE 7 ⸸</div>
+
+  </div></div><script>
+
+(function() {
+
+  // ALL 20 QUESTIONS
+
+  const questions = [
+
+    {
+      q: "You wake up with a stranger's voice in your head. It says 'you're safe.' Do you believe it?",
+      options: [
+        "Yes, but I lock the door anyway.",
+        "No — safety is a lie I tell myself.",
+        "I ask the voice its name. It says mine.",
+        "I laugh and call it a liar. Then I cry. Annoying, right?"
+      ]
+    },
+
+    {
+      q: "A mirror shows your reflection smiling a second too late. What do you do?",
+      options: [
+        "Smile back. It's polite.",
+        "Break the mirror. Now there's two of us.",
+        "Wait for it to blink first. (It never does. Annoying.)",
+        "Walk away — but I leave the light on."
+      ]
+    },
+
+    {
+      q: "You find a diary written in your handwriting. The last entry says 'don't trust the next thought.'",
+      options: [
+        "I trust it completely. (Yes, I'm that person.)",
+        "I burn the diary. The thought stays.",
+        "I write 'I know' and wait.",
+        "I read it again and forget my name."
+      ]
+    },
+
+    {
+      q: "Someone offers you a pill that erases your worst memory. The cost: you lose your favorite one too.",
+      options: [
+        "Take it. Pain is louder.",
+        "Refuse. I need both to be whole. (Noble, but annoying.)",
+        "Ask for half a pill. It laughs.",
+        "Swallow it and pretend I had no choice."
+      ]
+    },
+
+    {
+      q: "The doorbell rings. Through the peephole, you see yourself. Do you open the door?",
+      options: [
+        "Yes. I've been waiting.",
+        "No. One of us is a liar. (Probably both.)",
+        "I open it and say 'you're late.'",
+        "I don't move. We stare for hours. Classic."
+      ]
+    },
+
+    {
+      q: "You're alone in a room. You say 'hello' and two voices answer. One is yours. The other is softer.",
+      options: [
+        "I talk to the softer one.",
+        "I stop talking. Silence is safer.",
+        "I ask them to argue. I listen. (Free entertainment.)",
+        "I say 'goodbye' and only one answers."
+      ]
+    },
+
+    {
+      q: "A friend tells you a secret that makes you hate them. They ask, 'do you still trust me?'",
+      options: [
+        "Yes — because hate is honest.",
+        "No — but I smile and say yes. (Annoying, I know.)",
+        "I say 'trust is a two-way mirror.'",
+        "I tell them my own secret to make it even."
+      ]
+    },
+
+    {
+      q: "You see a child crying alone. You have two choices: comfort them or steal their toy. Which feels more real?",
+      options: [
+        "Comfort. It's what I'd want.",
+        "Steal. The child learns early. (Dark, but honest.)",
+        "Do both. Then give back the toy.",
+        "Walk away. Both choices are heavy."
+      ]
+    },
+
+    {
+      q: "You're offered immortality, but you must forget your own name. What do you do?",
+      options: [
+        "Take it. Names are cages.",
+        "Refuse. My name is my anchor.",
+        "Ask: 'Can I choose a new name?' (Annoying question, I know.)",
+        "Laugh and say 'I already forgot.'"
+      ]
+    },
+
+    {
+      q: "A voice says: 'everything you do is for the wrong reason.' You answer:",
+      options: [
+        "'At least I do something.'",
+        "'Wrong reasons are still reasons.'",
+        "'You're right. That's my favorite part.'",
+        "'Then I'll do it for no reason at all.' (Very annoying.)"
+      ]
+    },
+
+    {
+      q: "You're given a button that erases one person from existence. You don't have to press it. But it's warm under your thumb.",
+      options: [
+        "I press it just to feel something.",
+        "I put it in a drawer. It calls me. Annoying.",
+        "I press it and forget who it was.",
+        "I give it to someone else. Let them decide."
+      ]
+    },
+
+    {
+      q: "A stranger tells you your deepest flaw. They're right. How do you respond?",
+      options: [
+        "'Thank you. I collect them.'",
+        "'You're a mirror. I hate mirrors.'",
+        "'At least I'm not you.' (So annoying.)",
+        "I nod and later cry in the car."
+      ]
+    },
+
+    {
+      q: "You dream you're a shadow. You wake up and your body feels foreign. What now?",
+      options: [
+        "I go back to sleep. The shadow is truer.",
+        "I touch my face to confirm I'm solid.",
+        "I whisper 'welcome back' to my body. (Weird, right?)",
+        "I pretend nothing happened."
+      ]
+    },
+
+    {
+      q: "A door in your house leads to a room you've never seen. Inside is a version of you that never left. They say 'close the door.'",
+      options: [
+        "I step inside and close it.",
+        "I leave it open and walk away.",
+        "I ask: 'who's the guest?' (Annoying reply.)",
+        "I close it and forget the room."
+      ]
+    },
+
+    {
+      q: "You find a message in a bottle: 'I know what you did.' It's in your handwriting.",
+      options: [
+        "I write back: 'so do I.'",
+        "I burn the message. The bottle stays.",
+        "I keep it as a reminder. (Toxic, but aesthetic.)",
+        "I throw it into the sea again. Loop."
+      ]
+    },
+
+    {
+      q: "The stars rearrange into a face. It looks disappointed. What do you do?",
+      options: [
+        "I apologize. I don't know why. (Classic me.)",
+        "I stare back until it blinks.",
+        "I laugh. 'You're not real.'",
+        "I close the curtains and wait for dawn."
+      ]
+    },
+
+    {
+      q: "You're offered a truth that will break you. You get to choose which truth.",
+      options: [
+        "'You are loved.' (that's the lie)",
+        "'You are alone.' (that's the truth)",
+        "'You chose this.' (both)",
+        "'There's no difference.' (neither — annoying, right?)"
+      ]
+    },
+
+    {
+      q: "A clock strikes thirteen. Time splits. You can live in 'before' or 'after'. Which do you pick?",
+      options: [
+        "Before — I can fix it.",
+        "After — I can forget.",
+        "Neither. I live in the strike itself.",
+        "Both. I'm already split. (So double-minded.)"
+      ]
+    },
+
+    {
+      q: "Someone asks: 'are you the one who smiles or the one who watches?' You say:",
+      options: [
+        "'I smile while I watch.'",
+        "'I watch the smile. That's enough.'",
+        "'I'm neither. I'm the room.'",
+        "'Ask the other one.' (Annoying, but true.)"
+      ]
+    },
+
+    {
+      q: "Final question: The abyss looks back and says 'thank you.' What do you say?",
+      options: [
+        "'You're welcome. Come again.'",
+        "'I never did anything.'",
+        "'Thank you too. I needed this.'",
+        "I say nothing. The abyss smiles. (Unsettling.)"
+      ]
+    }
+
+  ];
+
+  // ANSWER STORAGE
+
+  let answers = new Array(20).fill(null);
+
+  // RENDER QUESTIONS
+
+  function renderQuestionBlocks(containerId, startIdx, endIdx) {
+
+    const container = document.getElementById(containerId);
+
+    container.innerHTML = '';
+
+    for (let i = startIdx; i < endIdx; i++) {
+
+      const q = questions[i];
+
+      const block = document.createElement('div');
+      block.className = 'question-block';
+
+      const qText = document.createElement('div');
+      qText.className = 'question-text';
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'question-number';
+      numSpan.textContent = (i + 1) + '.';
+
+      const txtSpan = document.createElement('span');
+      txtSpan.textContent = q.q;
+
+      qText.appendChild(numSpan);
+      qText.appendChild(txtSpan);
+
+      const optionsDiv = document.createElement('div');
+      optionsDiv.className = 'options';
+
+      q.options.forEach((opt, optIdx) => {
+
+        const optDiv = document.createElement('div');
+
+        optDiv.className = 'option';
+
+        if (answers[i] === optIdx) {
+          optDiv.classList.add('selected');
+        }
+
+        const marker = document.createElement('span');
+        marker.className = 'option-marker';
+        marker.textContent = String.fromCharCode(65 + optIdx);
+
+        const optText = document.createElement('span');
+        optText.textContent = opt;
+
+        optDiv.appendChild(marker);
+        optDiv.appendChild(optText);
+
+        optDiv.addEventListener('click', function() {
+
+          // Save selected answer
+
+          answers[i] = optIdx;
+
+          // Update visual selection
+
+          Array.from(optionsDiv.children).forEach(child => {
+            child.classList.remove('selected');
+          });
+
+          this.classList.add('selected');
+
+          // Hide validation message after answering
+
+          const pageNumber = Math.floor(i / 5) + 2;
+
+          const message = document.getElementById(
+            'validation' + pageNumber
+          );
+
+          if (message) {
+            message.classList.remove('show');
+          }
+
+        });
+
+        optionsDiv.appendChild(optDiv);
+
+      });
+
+      block.appendChild(qText);
+      block.appendChild(optionsDiv);
+
+      container.appendChild(block);
+
+    }
+
+  }
+
+  // GENERATE ALL QUESTIONS
+
+  renderQuestionBlocks('questionsPage2', 0, 5);
+  renderQuestionBlocks('questionsPage3', 5, 10);
+  renderQuestionBlocks('questionsPage4', 10, 15);
+  renderQuestionBlocks('questionsPage5', 15, 20);
+
+  // PAGE MANAGEMENT
+
+  const pages = Array.from(
+    document.querySelectorAll('.page')
+  );
+
+  const pageDisplay = document.getElementById('pageDisplay');
+
+  function showPage(pageIndex) {
+
+    pages.forEach((page, idx) => {
+
+      page.classList.toggle('active', idx === pageIndex);
+
+    });
+
+    pageDisplay.textContent =
+      'PAGE ' + (pageIndex + 1) + ' / 7';
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+
+  }
+
+  // VALIDATE QUESTIONS BEFORE CONTINUING
+
+  function validatePage(start, end, messageId) {
+
+    for (let i = start; i < end; i++) {
+
+      if (answers[i] === null) {
+
+        const message = document.getElementById(messageId);
+
+        message.textContent =
+          '⚠ Bruh! You forgot question ' +
+          (i + 1) +
+          '. Answer all questions before continuing.';
+
+        message.classList.add('show');
+
+        // Bring unanswered question into view
+
+        const questionBlocks = document.querySelectorAll(
+          '.question-block'
+        );
+
+        questionBlocks[i].scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+
+        return false;
+
+      }
+
+    }
+
+    document.getElementById(messageId).classList.remove('show');
+
+    return true;
+
+  }
+
+  // NAVIGATION EVENTS
+
+  document.getElementById('startBtn').addEventListener(
+    'click',
+    () => showPage(1)
+  );
+
+  document.getElementById('backToCover').addEventListener(
+    'click',
+    () => showPage(0)
+  );
+
+  document.getElementById('backToPage2').addEventListener(
+    'click',
+    () => showPage(1)
+  );
+
+  document.getElementById('backToPage3').addEventListener(
+    'click',
+    () => showPage(2)
+  );
+
+  document.getElementById('backToPage4').addEventListener(
+    'click',
+    () => showPage(3)
+  );
+
+  // PAGE 2 → PAGE 3
+
+  document.getElementById('nextToPage3').addEventListener(
+    'click',
+    () => {
+
+      if (validatePage(0, 5, 'validation2')) {
+        showPage(2);
+      }
+
+    }
+  );
+
+  // PAGE 3 → PAGE 4
+
+  document.getElementById('nextToPage4').addEventListener(
+    'click',
+    () => {
+
+      if (validatePage(5, 10, 'validation3')) {
+        showPage(3);
+      }
+
+    }
+  );
+
+  // PAGE 4 → PAGE 5
+
+  document.getElementById('nextToPage5').addEventListener(
+    'click',
+    () => {
+
+      if (validatePage(10, 15, 'validation4')) {
+        showPage(4);
+      }
+
+    }
+  );
+
+  // PAGE 5 → RESULT
+
+  document.getElementById('nextToResult').addEventListener(
+    'click',
+    () => {
+
+      if (validatePage(15, 20, 'validation5')) {
+
+        calculateResult();
+
+        showPage(5);
+
+      }
+
+    }
+  );
+
+  // RESULT CALCULATION
+
+  function calculateResult() {
+
+    const answeredCount = answers.filter(
+      answer => answer !== null
+    ).length;
+
+    document.getElementById('scoreDisplay').textContent =
+      answeredCount;
+
+    const verdictEl = document.getElementById('verdictText');
+
+    const descEl = document.getElementById('verdictDescription');
+
+    if (answeredCount <= 5) {
+
+      verdictEl.textContent = 'THE UNSPLIT';
+
+      descEl.textContent =
+        'You barely touched the dark. The mirror still shows one face. But the other is waiting. (Annoyingly patient.)';
+
+    } else if (answeredCount <= 10) {
+
+      verdictEl.textContent = 'THE DOUBTFUL';
+
+      descEl.textContent =
+        'You answered some, but the rest slipped away. Your double-minded nature is still asleep. Wake up.';
+
+    } else if (answeredCount <= 15) {
+
+      verdictEl.textContent = 'THE SPLIT SELF';
+
+      descEl.textContent =
+        'You walked halfway into the abyss. The reflection nods. It knows you. Annoying, isn\'t it?';
+
+    } else if (answeredCount <= 19) {
+
+      verdictEl.textContent = 'THE SHADOW WALKS';
+
+      descEl.textContent =
+        'Nearly every question answered. The double mind is awake. It watches through your eyes.';
+
+    } else {
+
+      verdictEl.textContent = 'BRUH · DOUBLE MINDED';
+
+      descEl.textContent =
+        'You answered all 20. The abyss thanks you. Now both faces are yours. No turning back. (Very annoying, we know.)';
+
+    }
+
+    // REMOVE OLD EPILOGUE BUTTON
+
+    const existingBtn = document.getElementById('epilogueBtn');
+
+    if (existingBtn) {
+      existingBtn.remove();
+    }
+
+    // CREATE EPILOGUE BUTTON
+
+    const resultBox = document.getElementById('resultBox');
+
+    const epilogueBtn = document.createElement('button');
+
+    epilogueBtn.id = 'epilogueBtn';
+    epilogueBtn.className = 'btn';
+    epilogueBtn.style.marginTop = '1.5rem';
+
+    epilogueBtn.textContent = 'READ EPILOGUE →';
+
+    epilogueBtn.addEventListener('click', () => {
+      showPage(6);
+    });
+
+    resultBox.appendChild(epilogueBtn);
+
+  }
+
+  // EPILOGUE NAVIGATION
+
+  document.getElementById('goToResultFromEpilogue').addEventListener(
+    'click',
+    () => showPage(5)
+  );
+
+  document.getElementById('goToCoverFromEpilogue').addEventListener(
+    'click',
+    () => showPage(0)
+  );
+
+  // RESTART QUIZ
+
+  document.getElementById('restartBtn').addEventListener(
+    'click',
+    () => {
+
+      // Reset answers
+
+      answers = new Array(20).fill(null);
+
+      // Remove all selected options
+
+      document.querySelectorAll('.option').forEach(option => {
+        option.classList.remove('selected');
+      });
+
+      // Clear validation messages
+
+      document.querySelectorAll('.validation-message').forEach(message => {
+
+        message.textContent = '';
+
+        message.classList.remove('show');
+
+      });
+
+      // Reset result
+
+      document.getElementById('scoreDisplay').textContent = '0';
+
+      document.getElementById('verdictText').textContent =
+        'THE SHADOW WALKS';
+
+      document.getElementById('verdictDescription').textContent = '';
+
+      // Remove epilogue button
+
+      const epilogueBtn = document.getElementById('epilogueBtn');
+
+      if (epilogueBtn) {
+        epilogueBtn.remove();
+      }
+
+      // Return to cover
+
+      showPage(0);
+
+    }
+  );
+
+  // INITIALIZE WEBSITE
+
+  showPage(0);
+
+  console.log(
+    'BRUH — DARK DOUBLE MINDED (IMPROVED EDITION) READY'
+  );
+
+})();
+
+</script></body>
+</html>
